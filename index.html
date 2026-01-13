@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengubah Unit Sederhana</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 350px; }
+        h2 { text-align: center; color: #333; margin-bottom: 20px; }
+        label { font-size: 14px; color: #666; }
+        input, select { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .hasil-box { background: #e7f3ff; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; }
+        #textHasil { font-size: 18px; font-weight: bold; color: #007bff; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Konversi Satuan</h2>
+    
+    <label>Masukkan Nilai (Meter):</label>
+    <input type="number" id="inputAngka" placeholder="Contoh: 100" oninput="konversi()">
+
+    <label>Ubah Ke:</label>
+    <select id="unitTujuan" onchange="konversi()">
+        <option value="km">Kilometer (km)</option>
+        <option value="cm">Sentimeter (cm)</option>
+        <option value="mm">Milimeter (mm)</option>
+    </select>
+
+    <div class="hasil-box">
+        <span id="textHasil">Hasil: 0</span>
+    </div>
+</div>
+
+<script>
+    function konversi() {
+        const angka = document.getElementById('inputAngka').value;
+        const unit = document.getElementById('unitTujuan').value;
+        const hasilElement = document.getElementById('textHasil');
+        let hasil = 0;
+
+        if (angka === "" || angka < 0) {
+            hasilElement.innerHTML = "Hasil: 0";
+            return;
+        }
+
+        // Logika Matematika
+        if (unit === "km") {
+            hasil = angka / 1000;
+        } else if (unit === "cm") {
+            hasil = angka * 100;
+        } else if (unit === "mm") {
+            hasil = angka * 1000;
+        }
+
+        hasilElement.innerHTML = `Hasil: ${hasil} ${unit}`;
+    }
+</script>
+
+</body>
+</html>
